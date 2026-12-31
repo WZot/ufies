@@ -358,8 +358,9 @@ const state = { dates: [], missing: new Set(), i: 0, egg: null };
 
 // Hidden Easter eggs: reachable only by explicit URL hash, never listed in manifest, search, or random nav.
 const EGGS = {
-  espen: { title: 'Happy New Year 2027 — for Espen', src: 'extras/espen.jpg' },
+  '2026': { title: 'New Year’s Eve 2026 — Special Transmission', src: 'extras/2026.jpg' },
   niraj: { title: 'Secret transmission — for Niraj', src: 'extras/niraj.jpg' },
+  secret: { title: 'Secret transmission — Rule One', src: 'extras/secret.jpg' },
 };
 
 const fmt = d => `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`;
