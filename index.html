@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UFies — the User Friendly archive</title>
 <meta name="description" content="A preserved archive of the User Friendly web comic by J.D. 'Illiad' Frazer, 1997–2013.">
+<link rel="canonical" href="https://wzot.github.io/ufies/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UFies">
+<meta property="og:title" content="UFies — the User Friendly archive (1997–2013)">
+<meta property="og:description" content="5,602 User Friendly strips rescued from an archive tape. Browse daily from 1997–2013, scrub the timeline, or search the captions.">
+<meta property="og:url" content="https://wzot.github.io/ufies/">
+<meta property="og:image" content="https://wzot.github.io/ufies/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UFies — the User Friendly archive (1997–2013)">
+<meta name="twitter:description" content="5,602 User Friendly strips (1997–2013), preserved and searchable.">
+<meta name="twitter:image" content="https://wzot.github.io/ufies/og-card.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -154,7 +167,9 @@ header { padding: 1.5rem 0 1rem; border-bottom: 1px dashed var(--line); }
   margin-top: 0.75rem;
   display: none;
 }
-.lost.show { display: block; }
+.lost.show { display: flex; align-items: center; gap: 1rem; }
+.lost a { flex-shrink: 0; }
+.lost img { width: 108px; display: block; border: 1px solid var(--amber); border-radius: 3px; }
 
 /* ---------- timeline ---------- */
 .timeline { margin-top: 1.4rem; }
@@ -311,7 +326,10 @@ footer { margin-top: 2rem; color: #3d5c40; font-size: 0.72rem; line-height: 1.8;
       <span><kbd>R</kbd> random</span>
     </div>
   </div>
-  <div class="lost" id="lost">⚠ LOST TRANSMISSION — this strip’s data block was corrupted in the archive tape. It is skipped automatically. (2008-05-05 → 2008-06-08)</div>
+  <div class="lost" id="lost">
+    <a href="lost-art.jpg" target="_blank" rel="noopener" title="Open full illustration"><img src="lost-art.jpg" alt="Unspooled backup tape reel beside a static-filled CRT monitor"></a>
+    <div><b>⚠ LOST TRANSMISSION</b><br>This strip’s data block was corrupted in the archive tape and is skipped automatically — 35 strips between 2008-05-05 and 2008-06-08 did not survive.</div>
+  </div>
 
   <!-- Secondary tools below -->
   <div class="controls" style="margin-top:1rem;align-items:stretch">

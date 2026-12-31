@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/ufies/">
+<title>404 — UFies archive</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root {
+  --bg: #0a0f0a; --panel: #101a10; --line: #1e3a1e;
+  --green: #46e06c; --amber: #ffb347; --text: #c8e6c9; --muted: #5f8a63;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--mono);
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+}
+.box {
+  max-width: 640px; width: 100%; border: 1px solid var(--line);
+  background: var(--panel); padding: 1.5rem; text-align: center;
+}
+h1 { color: var(--green); font-size: 2.4rem; letter-spacing: 0.12em; text-shadow: 0 0 14px rgba(70,224,108,.45); }
+.sub { color: var(--amber); font-size: 0.85rem; margin-top: 0.35rem; letter-spacing: 0.05em; }
+img.art { width: 100%; max-width: 440px; margin: 1.25rem auto; display: block; border: 1px solid var(--line); }
+p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.25rem; }
+a.btn {
+  display: inline-block; text-decoration: none; background: #142414; color: var(--green);
+  border: 1px solid var(--line); padding: 0.55rem 1rem; font-size: 0.85rem; font-family: var(--mono);
+  margin: 0 0.25rem;
+}
+a.btn:hover { background: var(--green); color: #04140a; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>404</h1>
+  <div class="sub">ERR_FILE_NOT_FOUND — the ethernet cable has been unplugged</div>
+  <img class="art" src="404-art.jpg" alt="Illustration of a small fluffy dust creature beside an unplugged ethernet cable and a dark CRT monitor">
+  <p>Whatever strip or page you were looking for isn't on this part of the tape.<br>
+  It might have been moved, misspelled — or chewed.</p>
+  <a class="btn" href="index.html">← back to the archive</a>
+  <a class="btn" href="index.html#19971117">first strip (1997-11-17)</a>
+</div>
+</body>
+</html>
