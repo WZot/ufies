@@ -25,11 +25,11 @@ A fan preservation archive of the **User Friendly** web comic by **J.D. “Illia
 ## Running locally
 
 ```bash
-cd site        # or this repo's root if cloned directly
-node server.mjs --port 7100
+python3 -m http.server 8000
+# then open http://localhost:8000
 ```
 
-Any static file server works (`python3 -m http.server`, `npx serve`, etc.) — `server.mjs` is only a small local dev convenience with immutable caching for GIFs.
+Any static file server works (`npx serve`, etc.).
 
 ## Files
 
