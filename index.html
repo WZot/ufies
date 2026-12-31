@@ -354,7 +354,13 @@ footer { margin-top: 2rem; color: #3d5c40; font-size: 0.72rem; line-height: 1.8;
 
 <script>
 const $ = id => document.getElementById(id);
-const state = { dates: [], missing: new Set(), i: 0 };
+const state = { dates: [], missing: new Set(), i: 0, egg: null };
+
+// Hidden Easter eggs: reachable only by explicit URL hash, never listed in manifest, search, or random nav.
+const EGGS = {
+  espen: { title: 'Happy New Year 2027 — for Espen', src: 'extras/espen.jpg' },
+  niraj: { title: 'Secret transmission — for Niraj', src: 'extras/niraj.jpg' },
+};
 
 const fmt = d => `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`;
 const pretty = d => new Date(fmt(d) + 'T12:00:00').toLocaleDateString('en-GB',
@@ -367,17 +373,42 @@ async function boot() {
   $('span-count').textContent = m.count.toLocaleString('en');
   $('span-range').textContent = `${m.first.slice(0,4)} – ${m.last.slice(0,4)}`;
 
-  // initial strip: hash → today-in-history → latest
-  let d = location.hash.slice(1);
-  if (!/^\d{8}$/.test(d) || !state.dates.includes(d)) {
-    const md = new Date().toISOString().slice(5, 10).replace('-', '');
-    d = state.dates.find(x => x.slice(4) === md) || state.dates[state.dates.length - 1];
+  // initial strip: easter-egg hash → date hash → today-in-history → latest
+  let h = location.hash.slice(1);
+  if (EGGS[h]) {
+    showEgg(h, false);
+  } else {
+    let d = h;
+    if (!/^\d{8}$/.test(d) || !state.dates.includes(d)) {
+      const md = new Date().toISOString().slice(5, 10).replace('-', '');
+      d = state.dates.find(x => x.slice(4) === md) || state.dates[state.dates.length - 1];
+    }
+    go(state.dates.indexOf(d), false);
   }
-  go(state.dates.indexOf(d), false);
   buildTimeline();
 }
 
+function showEgg(key, push = true) {
+  const e = EGGS[key];
+  if (!e) return;
+  state.egg = key;
+  const img = $('strip');
+  img.classList.remove('loaded');
+  $('loading').style.display = 'flex';
+  $('loading').textContent = 'decrypting hidden transmission …';
+  img.onload = () => { img.classList.add('loaded'); $('loading').style.display = 'none'; };
+  img.src = e.src;
+  $('stripdate').textContent = e.title;
+  $('stripidx').textContent = '🥚 Easter egg · press ← → or any nav button to return';
+  $('datejump').value = '2026-12-31';
+  $('b-first').disabled = $('b-prev').disabled = false;
+  $('b-last').disabled = $('b-next').disabled = false;
+  $('lost').classList.remove('show');
+  if (push) history.replaceState(null, '', '#' + key);
+}
+
 function go(i, push = true) {
+  state.egg = null;
   i = Math.max(0, Math.min(state.dates.length - 1, i));
   state.i = i;
   const d = state.dates[i];
@@ -555,8 +586,8 @@ $('datejump').addEventListener('keydown', e => {
 });
 $('b-copy').onclick = async (ev) => {
   ev.preventDefault();
-  const d = state.dates[state.i];
-  const url = location.origin + location.pathname + '#' + d;
+  const hash = state.egg || state.dates[state.i];
+  const url = location.origin + location.pathname + '#' + hash;
   try { await navigator.clipboard.writeText(url); }
   catch {
     const t = document.createElement('textarea');
@@ -609,7 +640,8 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('hashchange', () => {
   const d = location.hash.slice(1);
-  if (state.dates.includes(d)) go(state.dates.indexOf(d), false);
+  if (EGGS[d]) showEgg(d, false);
+  else if (state.dates.includes(d)) go(state.dates.indexOf(d), false);
 });
 // swipe
 let tx = null;
